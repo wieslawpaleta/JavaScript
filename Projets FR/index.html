@@ -1,0 +1,31 @@
+<!DOCTYPE html> <!-- Déclare que ce document est une page web HTML5 moderne (Declares that this document is a modern HTML5 web page) -->
+<html lang="fr"> <!-- Ouvre la page web et indique que la langue principale est le français (Opens the web page and indicates the main language is French) -->
+<head> <!-- Contient les informations invisibles pour l'utilisateur mais utiles au navigateur (Contains invisible info for the user, useful for the browser) -->
+    <meta charset="UTF-8"> <!-- Permet d'afficher correctement les accents comme é, à, ç (Allows accents like é, à, ç to display properly) -->
+    <title>Empire de la Limonade</title> <!-- Définit le titre affiché dans l'onglet du navigateur (Sets the title shown in the browser tab) -->
+    <link rel="stylesheet" href="style.css"> <!-- Relie ce fichier HTML à notre fichier de design CSS (Links this HTML file to our CSS design file) -->
+</head> <!-- Ferme la section d'en-tête (Closes the head section) -->
+<body> <!-- Ouvre le corps de la page, tout ce qui sera visible à l'écran (Opens the body of the page, everything visible on screen) -->
+    <div class="conteneur"> <!-- Crée une boîte principale pour centrer le jeu (Creates a main box to center the game) -->
+        <h1>🍋 Empire de la Limonade</h1> <!-- Affiche le grand titre principal du jeu (Displays the main big title of the game) -->
+        <div class="statistiques"> <!-- Crée une boîte pour regrouper les infos du joueur (Creates a box to group player info) -->
+            <p>Jour : <span id="jour">1</span></p> <!-- Affiche le jour actuel ; le <span> est une cible vide que JS va modifier (Displays current day; <span> is an empty target JS will modify) -->
+            <p>Argent : <span id="argent">20</span> €</p> <!-- Affiche l'argent de départ (20€) avec une cible nommée "argent" (Displays starting money (20€) with a target named "argent") -->
+            <p>Stock de citrons : <span id="stock">0</span></p> <!-- Affiche le stock de citrons avec une cible nommée "stock" (Displays lemon stock with a target named "stock") -->
+            <p>Météo : <span id="meteo">Ensoleillé ☀️</span></p> <!-- Affiche la météo du jour avec une cible nommée "meteo" (Displays today's weather with a target named "meteo") -->
+            <p>Équipement : <span id="equipement">Aucun</span></p> <!-- Affiche si le joueur possède un équipement spécial (Displays whether the player owns special equipment) -->
+        </div> <!-- Ferme la boîte des statistiques (Closes the statistics box) -->
+        <div class="actions"> <!-- Crée une boîte pour les boutons et contrôles du joueur (Creates a box for player buttons and controls) -->
+            <button id="btn-acheter">Acheter 1 citron (1€)</button> <!-- Crée un bouton cliquable pour acheter des citrons (Creates a clickable button to buy lemons) -->
+            <button id="btn-parasol">Acheter Parasol ⛱️ (15€)</button> <!-- Nouveau bouton pour acheter l'amélioration du parasol (New button to buy the umbrella upgrade) -->
+            <br> <!-- Saute une ligne pour séparer les boutons de la case de prix (Breaks a line to separate buttons from the price box) -->
+            <label for="prix-vente">Prix du verre (€) :</label> <!-- Affiche une étiquette explicative pour la case de saisie (Displays an explanatory label for the input box) -->
+            <input type="number" id="prix-vente" value="2" min="1" max="10"> <!-- Crée une case où l'on peut taper un chiffre entre 1 et 10 (Creates a box where you can type a number between 1 and 10) -->
+            <br> <!-- Saute une ligne avant le bouton principal (Breaks a line before the main button) -->
+            <button id="btn-jour-suivant">Lancer la journée !</button> <!-- Crée le bouton pour démarrer la vente et passer au jour suivant (Creates the button to start selling and move to the next day) -->
+        </div> <!-- Ferme la boîte des actions (Closes the actions box) -->
+        <p id="journal">Bienvenue ! Achète des citrons pour commencer.</p> <!-- Affiche les messages d'information du jeu (Displays game information messages) -->
+    </div> <!-- Ferme la boîte principale (Closes the main box) -->
+    <script src="script.js"></script> <!-- Charge et exécute notre fichier JavaScript à la toute fin (Loads and runs our JavaScript file at the very end) -->
+</body> <!-- Ferme le corps de la page (Closes the page body) -->
+</html> <!-- Ferme définitivement le document HTML (Permanently closes the HTML document) -->
