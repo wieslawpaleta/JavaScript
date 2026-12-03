@@ -1,31 +1,34 @@
-<!DOCTYPE html> <!-- Déclare que ce document est une page web HTML5 moderne (Declares that this document is a modern HTML5 web page) -->
+<!DOCTYPE html> <!-- Déclare que ce fichier est une page web HTML5 moderne (Declares that this file is a modern HTML5 web page) -->
 <html lang="fr"> <!-- Ouvre la page web et indique que la langue principale est le français (Opens the web page and indicates the main language is French) -->
-<head> <!-- Contient les informations invisibles pour l'utilisateur mais utiles au navigateur (Contains invisible info for the user, useful for the browser) -->
+<head> <!-- Contient les réglages invisibles utiles au navigateur (Contains invisible settings useful to the browser) -->
     <meta charset="UTF-8"> <!-- Permet d'afficher correctement les accents comme é, à, ç (Allows accents like é, à, ç to display properly) -->
     <title>Empire de la Limonade</title> <!-- Définit le titre affiché dans l'onglet du navigateur (Sets the title shown in the browser tab) -->
-    <link rel="stylesheet" href="style.css"> <!-- Relie ce fichier HTML à notre fichier de design CSS (Links this HTML file to our CSS design file) -->
+    <link rel="stylesheet" href="style.css"> <!-- Relie ce fichier HTML à notre fichier de style CSS (Links this HTML file to our CSS style file) -->
 </head> <!-- Ferme la section d'en-tête (Closes the head section) -->
-<body> <!-- Ouvre le corps de la page, tout ce qui sera visible à l'écran (Opens the body of the page, everything visible on screen) -->
+<body> <!-- Ouvre le corps de la page, tout ce qui s'affiche à l'écran (Opens the page body, everything displayed on screen) -->
     <div class="conteneur"> <!-- Crée une boîte principale pour centrer le jeu (Creates a main box to center the game) -->
-        <h1>🍋 Empire de la Limonade</h1> <!-- Affiche le grand titre principal du jeu (Displays the main big title of the game) -->
+        <h1>🍋 Empire de la Limonade</h1> <!-- Affiche le grand titre du jeu (Displays the main game title) -->
         <div class="statistiques"> <!-- Crée une boîte pour regrouper les infos du joueur (Creates a box to group player info) -->
-            <p>Jour : <span id="jour">1</span></p> <!-- Affiche le jour actuel ; le <span> est une cible vide que JS va modifier (Displays current day; <span> is an empty target JS will modify) -->
-            <p>Argent : <span id="argent">20</span> €</p> <!-- Affiche l'argent de départ (20€) avec une cible nommée "argent" (Displays starting money (20€) with a target named "argent") -->
-            <p>Stock de citrons : <span id="stock">0</span></p> <!-- Affiche le stock de citrons avec une cible nommée "stock" (Displays lemon stock with a target named "stock") -->
-            <p>Météo : <span id="meteo">Ensoleillé ☀️</span></p> <!-- Affiche la météo du jour avec une cible nommée "meteo" (Displays today's weather with a target named "meteo") -->
-            <p>Équipement : <span id="equipement">Aucun</span></p> <!-- Affiche si le joueur possède un équipement spécial (Displays whether the player owns special equipment) -->
+            <p>Jour : <span id="jour">1</span></p> <!-- Affiche le numéro du jour actuel dans une zone modifiable (Displays current day number in an editable area) -->
+            <p>Argent : <span id="argent">20</span> €</p> <!-- Affiche l'argent du joueur en euros dans une zone modifiable (Displays player money in euros in an editable area) -->
+            <p>Stock de citrons : <span id="stock">0</span></p> <!-- Affiche le nombre de citrons disponibles dans une zone modifiable (Displays available lemon count in an editable area) -->
+            <p>Météo : <span id="meteo">Ensoleillé ☀️</span></p> <!-- Affiche la météo du jour dans une zone modifiable (Displays today's weather in an editable area) -->
+            <p>Équipement : <span id="equipement">Aucun</span></p> <!-- Affiche l'équipement acheté par le joueur (Displays equipment bought by the player) -->
         </div> <!-- Ferme la boîte des statistiques (Closes the statistics box) -->
-        <div class="actions"> <!-- Crée une boîte pour les boutons et contrôles du joueur (Creates a box for player buttons and controls) -->
-            <button id="btn-acheter">Acheter 1 citron (1€)</button> <!-- Crée un bouton cliquable pour acheter des citrons (Creates a clickable button to buy lemons) -->
-            <button id="btn-parasol">Acheter Parasol ⛱️ (15€)</button> <!-- Nouveau bouton pour acheter l'amélioration du parasol (New button to buy the umbrella upgrade) -->
-            <br> <!-- Saute une ligne pour séparer les boutons de la case de prix (Breaks a line to separate buttons from the price box) -->
-            <label for="prix-vente">Prix du verre (€) :</label> <!-- Affiche une étiquette explicative pour la case de saisie (Displays an explanatory label for the input box) -->
-            <input type="number" id="prix-vente" value="2" min="1" max="10"> <!-- Crée une case où l'on peut taper un chiffre entre 1 et 10 (Creates a box where you can type a number between 1 and 10) -->
-            <br> <!-- Saute une ligne avant le bouton principal (Breaks a line before the main button) -->
-            <button id="btn-jour-suivant">Lancer la journée !</button> <!-- Crée le bouton pour démarrer la vente et passer au jour suivant (Creates the button to start selling and move to the next day) -->
+        <div class="actions"> <!-- Crée une boîte pour les boutons et la saisie du prix (Creates a box for buttons and price input) -->
+            <button id="btn-acheter">Acheter 1 citron (1€)</button> <!-- Crée un bouton pour acheter un citron (Creates a button to buy one lemon) -->
+            <button id="btn-parasol">Acheter Parasol ⛱️ (15€)</button> <!-- Crée un bouton pour acheter le parasol (Creates a button to buy the umbrella) -->
+            <br> <!-- Ajoute un retour à la ligne visuel (Adds a visual line break) -->
+            <label for="prix-vente">Prix du verre (€) :</label> <!-- Affiche une étiquette devant la case du prix (Displays a label in front of the price box) -->
+            <input type="number" id="prix-vente" value="2" min="1" max="10"> <!-- Crée une case numérique pour choisir le prix entre 1 et 10 (Creates a number box to choose the price between 1 and 10) -->
+            <br> <!-- Ajoute un retour à la ligne visuel (Adds a visual line break) -->
+            <button id="btn-jour-suivant">Lancer la journée !</button> <!-- Crée le bouton pour vendre et passer au jour suivant (Creates the button to sell and move to the next day) -->
+            <button id="btn-rejouer" style="display: none;">Rejouer 🔄</button> <!-- Crée un bouton caché au départ qui apparaîtra en cas de défaite (Creates a button hidden at start that will appear on defeat) -->
+            <br> <!-- Ajoute un retour à la ligne avant le bouton d'effacement (Adds a line break before the clear button) -->
+            <button id="btn-effacer-sauvegarde">Effacer la sauvegarde 🗑️</button> <!-- Crée un bouton pour supprimer la sauvegarde du navigateur (Creates a button to delete the browser save) -->
         </div> <!-- Ferme la boîte des actions (Closes the actions box) -->
-        <p id="journal">Bienvenue ! Achète des citrons pour commencer.</p> <!-- Affiche les messages d'information du jeu (Displays game information messages) -->
+        <p id="journal">Bienvenue ! Achète des citrons pour commencer.</p> <!-- Affiche les messages du jeu au joueur (Displays game messages to the player) -->
     </div> <!-- Ferme la boîte principale (Closes the main box) -->
-    <script src="script.js"></script> <!-- Charge et exécute notre fichier JavaScript à la toute fin (Loads and runs our JavaScript file at the very end) -->
+    <script src="script.js"></script> <!-- Charge le fichier JavaScript à la fin de la page (Loads the JavaScript file at the end of the page) -->
 </body> <!-- Ferme le corps de la page (Closes the page body) -->
-</html> <!-- Ferme définitivement le document HTML (Permanently closes the HTML document) -->
+</html> <!-- Ferme le document HTML (Closes the HTML document) -->

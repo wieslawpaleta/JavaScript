@@ -34,3 +34,14 @@ button:disabled { /* Cible un bouton lorsqu'il est désactivé en JavaScript (Ta
     color: #6b7280; /* Change la couleur du texte en gris foncé (Changes the text color to dark gray) */
     cursor: not-allowed; /* Affiche un panneau "interdit" au survol de la souris (Displays a "not allowed" sign on mouse hover) */
 } /* Ferme les règles du bouton désactivé (Closes the disabled button rules) */
+
+#btn-rejouer { /* Cible spécifiquement le bouton Rejouer par son id (Specifically targets the Replay button by its id) */
+    background-color: #ef4444; /* Donne une couleur rouge vif pour signaler la fin/recommencement (Gives a bright red color to signal end/restart) */
+    color: white; /* Met le texte du bouton en blanc pour qu'il soit lisible sur le rouge (Makes button text white so it's readable on red) */
+} /* Ferme les règles du bouton rejouer (Closes the replay button rules) */
+
+#btn-effacer-sauvegarde { /* Cible uniquement le bouton pour effacer la sauvegarde (Targets only the clear save button) */
+    background-color: #e5e7eb; /* Donne un fond gris doux au bouton secondaire (Gives a soft gray background to the secondary button) */
+    color: #374151; /* Met le texte en gris foncé lisible (Makes text readable dark gray) */
+    font-size: 12px; /* Réduit un peu la taille du texte pour en faire une action secondaire (Slightly reduces text size to make it a secondary action) */
+} /* Ferme les règles du bouton effacer la sauvegarde (Closes the clear save button rules) */
