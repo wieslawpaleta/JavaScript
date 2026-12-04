@@ -1,43 +1,43 @@
 body { /* Cible tout le corps de la page web (Targets the entire body of the web page) */
-    font-family: Arial, sans-serif; /* Choisit une police d'écriture simple et lisible (Chooses a simple and readable font) */
-    background-color: #fef9c3; /* Met un fond jaune très clair sur toute la page (Puts a very light yellow background on the whole page) */
-    display: flex; /* Active un mode d'alignement flexible moderne (Enables a modern flexible alignment mode) */
-    justify-content: center; /* Centre le contenu horizontalement au milieu de l'écran (Centers content horizontally in the middle of the screen) */
-    padding-top: 50px; /* Ajoute un espace vide de 50 pixels tout en haut (Adds 50 pixels of empty space at the very top) */
+    font-family: Arial, sans-serif; /* Choisit une police simple et lisible (Chooses a simple and readable font) */
+    background-color: #fef9c3; /* Applique un fond jaune très clair sur la page (Applies a very light yellow background to the page) */
+    display: flex; /* Active un mode d'affichage flexible pour centrer facilement (Enables a flexible display mode to center easily) */
+    justify-content: center; /* Centre la boîte horizontalement au milieu de l'écran (Centers the box horizontally in the middle of the screen) */
+    padding-top: 50px; /* Ajoute 50 pixels d'espace vide en haut de la page (Adds 50 pixels of empty space at the top of the page) */
 } /* Ferme les règles du body (Closes the body rules) */
 
-.conteneur { /* Cible la boîte qui a la classe "conteneur" (Targets the box with the class "conteneur") */
-    background: white; /* Met un fond blanc pur à la boîte (Gives the box a pure white background) */
-    padding: 25px; /* Ajoute un espace intérieur de 25 pixels autour du texte (Adds 25 pixels of inner space around the text) */
+.conteneur { /* Cible la boîte qui porte la classe "conteneur" (Targets the box with the class "conteneur") */
+    background: white; /* Donne un fond blanc à la boîte du jeu (Gives a white background to the game box) */
+    padding: 25px; /* Ajoute 25 pixels d'espace intérieur autour du texte (Adds 25 pixels of inner space around the text) */
     border-radius: 12px; /* Arrondit les coins de la boîte (Rounds the corners of the box) */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Ajoute une légère ombre grise sous la boîte (Adds a light gray shadow under the box) */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Ajoute une ombre légère sous la boîte (Adds a light shadow under the box) */
     width: 350px; /* Fixe la largeur de la boîte à 350 pixels (Sets the box width to 350 pixels) */
-    text-align: center; /* Centre tout le texte à l'intérieur de la boîte (Centers all text inside the box) */
+    text-align: center; /* Centre le texte à l'intérieur de la boîte (Centers text inside the box) */
 } /* Ferme les règles du conteneur (Closes the conteneur rules) */
 
 button { /* Cible tous les boutons de la page (Targets all buttons on the page) */
-    background-color: #eab308; /* Donne une couleur jaune citron aux boutons (Gives a lemon yellow color to buttons) */
-    border: none; /* Enlève la bordure grise moche par défaut (Removes the ugly default gray border) */
-    padding: 10px 15px; /* Rend le bouton plus grand et plus agréable à cliquer (Makes the button bigger and nicer to click) */
-    margin: 6px 0; /* Ajoute un espace au-dessus et en dessous du bouton (Adds space above and below the button) */
-    border-radius: 6px; /* Arrondit légèrement les coins du bouton (Slightly rounds the button corners) */
-    cursor: pointer; /* Transforme la souris en petite main au survol (Turns the mouse into a little hand on hover) */
-    font-weight: bold; /* Met le texte du bouton en gras (Makes the button text bold) */
+    background-color: #eab308; /* Colore les boutons en jaune citron (Colors buttons in lemon yellow) */
+    border: none; /* Supprime la bordure grise par défaut (Removes the default gray border) */
+    padding: 10px 15px; /* Agrandit l'intérieur du bouton pour faciliter le clic (Expands inside the button to make clicking easier) */
+    margin: 6px 0; /* Ajoute un petit espace au-dessus et en dessous de chaque bouton (Adds a small space above and below each button) */
+    border-radius: 6px; /* Arrondit légèrement les coins des boutons (Slightly rounds button corners) */
+    cursor: pointer; /* Affiche une main quand la souris passe sur le bouton (Shows a hand when the mouse hovers over the button) */
+    font-weight: bold; /* Met le texte des boutons en gras (Makes button text bold) */
 } /* Ferme les règles des boutons (Closes the button rules) */
 
-button:hover:not(:disabled) { /* S'active au survol UNIQUEMENT si le bouton n'est pas désactivé (Activates on hover ONLY if the button is not disabled) */
-    background-color: #ca8a04; /* Fonce légèrement la couleur du bouton (Slightly darkens the button color) */
-} /* Ferme les règles du survol (Closes the hover rules) */
+button:hover:not(:disabled) { /* S'applique au survol uniquement si le bouton est actif (Applies on hover only if the button is active) */
+    background-color: #ca8a04; /* Fonce un peu le jaune quand on passe la souris (Darkens the yellow slightly when hovering) */
+} /* Ferme les règles du survol actif (Closes the active hover rules) */
 
-button:disabled { /* Cible un bouton lorsqu'il est désactivé en JavaScript (Targets a button when it is disabled in JavaScript) */
-    background-color: #d1d5db; /* Change la couleur du bouton en gris (Changes the button color to gray) */
-    color: #6b7280; /* Change la couleur du texte en gris foncé (Changes the text color to dark gray) */
-    cursor: not-allowed; /* Affiche un panneau "interdit" au survol de la souris (Displays a "not allowed" sign on mouse hover) */
+button:disabled { /* Cible un bouton lorsqu'il est désactivé (Targets a button when it is disabled) */
+    background-color: #d1d5db; /* Passe le bouton en gris clair (Turns the button light gray) */
+    color: #6b7280; /* Passe le texte en gris foncé (Turns the text dark gray) */
+    cursor: not-allowed; /* Affiche un curseur interdit pour montrer qu'on ne peut plus cliquer (Shows a not-allowed cursor to show you cannot click) */
 } /* Ferme les règles du bouton désactivé (Closes the disabled button rules) */
 
-#btn-rejouer { /* Cible spécifiquement le bouton Rejouer par son id (Specifically targets the Replay button by its id) */
-    background-color: #ef4444; /* Donne une couleur rouge vif pour signaler la fin/recommencement (Gives a bright red color to signal end/restart) */
-    color: white; /* Met le texte du bouton en blanc pour qu'il soit lisible sur le rouge (Makes button text white so it's readable on red) */
+#btn-rejouer { /* Cible uniquement le bouton Rejouer (Targets only the Replay button) */
+    background-color: #ef4444; /* Colore le bouton Rejouer en rouge vif (Colors the Replay button bright red) */
+    color: white; /* Écrit le texte en blanc pour un bon contraste sur le rouge (Writes text in white for good contrast on red) */
 } /* Ferme les règles du bouton rejouer (Closes the replay button rules) */
 
 #btn-effacer-sauvegarde { /* Cible uniquement le bouton pour effacer la sauvegarde (Targets only the clear save button) */
@@ -45,3 +45,22 @@ button:disabled { /* Cible un bouton lorsqu'il est désactivé en JavaScript (Ta
     color: #374151; /* Met le texte en gris foncé lisible (Makes text readable dark gray) */
     font-size: 12px; /* Réduit un peu la taille du texte pour en faire une action secondaire (Slightly reduces text size to make it a secondary action) */
 } /* Ferme les règles du bouton effacer la sauvegarde (Closes the clear save button rules) */
+
+.zone-historique { /* Cible la zone qui contient l'historique des jours (Targets the area containing day history) */
+    margin-top: 20px; /* Ajoute un espace au-dessus de l'historique (Adds space above the history) */
+    border-top: 1px solid #e5e7eb; /* Trace une fine ligne grise de séparation (Draws a thin gray separator line) */
+    padding-top: 10px; /* Ajoute un espace sous la ligne de séparation (Adds space below the separator line) */
+    text-align: left; /* Aligne les lignes de l'historique à gauche pour faciliter la lecture (Aligns history lines to the left for easy reading) */
+} /* Ferme les règles de la zone historique (Closes the history area rules) */
+
+.zone-historique h2 { /* Cible le titre de l'historique (Targets the history heading) */
+    font-size: 16px; /* Définit une taille de titre moyenne (Sets a medium heading size) */
+    margin-bottom: 8px; /* Ajoute un petit espace sous le titre (Adds a small space below the heading) */
+} /* Ferme les règles du titre historique (Closes the history heading rules) */
+
+#liste-historique { /* Cible la liste à puces de l'historique (Targets the history bullet list) */
+    padding-left: 20px; /* Décale les puces vers la droite (Shifts bullet points to the right) */
+    font-size: 14px; /* Choisit une taille de texte confortable pour chaque ligne (Chooses a comfortable text size for each line) */
+    max-height: 150px; /* Limite la hauteur maximale de la liste à 150 pixels (Limits the maximum height of the list to 150 pixels) */
+    overflow-y: auto; /* Ajoute une barre de défilement verticale si la liste devient longue (Adds a vertical scrollbar if the list gets long) */
+} /* Ferme les règles de la liste historique (Closes the history list rules) */
