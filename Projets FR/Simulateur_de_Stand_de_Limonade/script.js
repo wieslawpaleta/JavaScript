@@ -1,9 +1,11 @@
 // --- 1. VARIABLES DU JEU (GAME VARIABLES) ---
+const ARGENT_DEPART = 20;
 let jour = 1; // Crée la variable "jour" et démarre au jour 1 (Creates the "jour" variable and starts at day 1)
 let argent = 20; // Crée la variable "argent" et donne 20 euros au départ (Creates the "argent" variable and gives 20 euros at start)
 let stock = 0; // Crée la variable "stock" et commence avec 0 citron (Creates the "stock" variable and starts with 0 lemons)
 let meteoActuelle = "Ensoleillé ☀️"; // Crée la variable "meteoActuelle" avec le temps du premier jour (Creates the "meteoActuelle" variable with the first day's weather)
 let aParasol = false; // Crée un booléen "aParasol" réglé sur faux car on n'a pas encore acheté le parasol (Creates a boolean "aParasol" set to false because we haven't bought the umbrella yet)
+let aPresseAgrumes = false; // Crée un booléen "aPresseAgrumes" réglé sur faux car on n'a pas encore acheté le presse-agrumes (Creates a boolean "aPresseAgrumes" set to false because we haven't bought the juicer yet)
 let historique = []; // Crée un tableau vide pour garder la trace de chaque journée passée (Creates an empty array to keep track of each past day)
 const CLE_SAUVEGARDE = "empireLimonadeSauvegarde"; // Définit le nom de la clé utilisée pour ranger la sauvegarde dans le navigateur (Defines the key name used to store the save in the browser)
 
@@ -22,9 +24,10 @@ const btnPresseAgrumes = document.getElementById("btn-presse-agrumes"); // Récu
 const btnJourSuivant = document.getElementById("btn-jour-suivant"); // Récupère le bouton pour lancer la journée (Gets the button to start the day)
 const btnRejouer = document.getElementById("btn-rejouer"); // Récupère le bouton pour recommencer une partie (Gets the button to restart a game)
 const btnEffacerSauvegarde = document.getElementById("btn-effacer-sauvegarde"); // Récupère le bouton pour effacer la sauvegarde (Gets the button to clear the save)
+
 // --- 3. FONCTIONS DU JEU (GAME FUNCTIONS) ---
 
-// Synchronise l'état visuel du bouton parasol selon la variable aParasol (Syncs the visual state of the umbrella button based on the aParasol variable)
+// Synchronise l'état visuel des boutons d'équipement selon les variables booléennes (Syncs the visual state of equipment buttons based on boolean variables)
 function mettreAJourEtatEquipements() { // Déclare la fonction "mettreAJourEtatEquipements" (Declares the "mettreAJourEtatEquipements" function)
     if (aParasol === true) { // Vérifie si le joueur possède déjà le parasol (Checks if the player already owns the umbrella)
         btnParasol.disabled = true; // Désactive le bouton pour éviter un nouvel achat (Disables the button to prevent another purchase)
@@ -81,7 +84,7 @@ function mettreAJourEcran() { // Déclare la fonction "mettreAJourEcran" (Declar
 
 // Sauvegarde la partie actuelle dans le navigateur (Saves the current game in the browser)
 function sauvegarderPartie() { // Déclare la fonction "sauvegarderPartie" (Declares the "sauvegarderPartie" function)
-    const donnees = { jour: jour, argent: argent, stock: stock, meteoActuelle: meteoActuelle, aParasol: aParasol, historique: historique }; // Regroupe toutes les variables et l'historique dans un seul objet (Groups all variables and history into a single object)
+    const donnees = { jour: jour, argent: argent, stock: stock, meteoActuelle: meteoActuelle, aParasol: aParasol, aPresseAgrumes: aPresseAgrumes, historique: historique }; // Regroupe toutes les variables et l'historique dans un seul objet (Groups all variables and history into a single object)
     localStorage.setItem(CLE_SAUVEGARDE, JSON.stringify(donnees)); // Transforme l'objet en texte et l'enregistre dans le localStorage (Converts the object to text and saves it in localStorage)
 } // Ferme la fonction "sauvegarderPartie" (Closes the "sauvegarderPartie" function)
 
@@ -95,7 +98,7 @@ function chargerPartie() { // Déclare la fonction "chargerPartie" (Declares the
         stock = donnees.stock; // Restaure le stock de citrons sauvegardé (Restores the saved lemon stock)
         meteoActuelle = donnees.meteoActuelle; // Restaure la météo sauvegardée (Restores the saved weather)
         aParasol = donnees.aParasol; // Restaure la possession du parasol (Restores umbrella ownership)
-        aPresseAgrumes = donnees.aPresseAgrumes || false;
+        aPresseAgrumes = donnees.aPresseAgrumes || false; // Restaure la possession du presse-agrumes ou met faux par défaut (Restores juicer ownership or sets false by default)
         historique = donnees.historique || []; // Restaure l'historique sauvegardé ou met un tableau vide par sécurité (Restores saved history or sets an empty array for safety)
         elJournal.textContent = "Sauvegarde chargée ! Tu es au jour " + jour + "."; // Informe le joueur que sa partie a repris (Informs the player that their game resumed)
     } // Ferme la condition de présence de sauvegarde (Closes the save existence condition)
@@ -126,7 +129,20 @@ function acheterParasol() { // Déclare la fonction "acheterParasol" (Declares t
         elJournal.textContent = "Il te faut 15€ pour acheter le parasol !"; // Informe le joueur qu'il lui faut 15 euros (Informs the player that 15 euros are needed)
     } // Ferme la condition d'achat du parasol (Closes the umbrella purchase condition)
 } // Ferme la fonction "acheterParasol" (Closes the "acheterParasol" function)
----
+
+// Achète le presse-agrumes électrique pour 25 euros s'il n'est pas déjà acheté (Buys the electric juicer for 25 euros if not already bought)
+function acheterPresseAgrumes() { // Déclare la fonction "acheterPresseAgrumes" (Declares the "acheterPresseAgrumes" function)
+    if (argent >= 25 && aPresseAgrumes === false) { // Vérifie si le joueur a au moins 25 euros et n'a pas encore le presse-agrumes (Checks if player has at least 25 euros and does not have the juicer yet)
+        argent = argent - 25; // Déduit 25 euros de l'argent du joueur (Deducts 25 euros from the player's money)
+        aPresseAgrumes = true; // Passe "aPresseAgrumes" à vrai pour mémoriser l'achat (Sets "aPresseAgrumes" to true to remember the purchase)
+        elJournal.textContent = "Génial ! 1 citron donne maintenant jusqu'à 2 verres."; // Affiche un message expliquant l'avantage du presse-agrumes (Displays a message explaining the juicer benefit)
+        mettreAJourEcran(); // Actualise l'affichage à l'écran (Refreshes the display on screen)
+        sauvegarderPartie(); // Enregistre automatiquement l'achat du presse-agrumes (Automatically saves the juicer purchase)
+    } else { // Sinon, si les conditions ne sont pas réunies (Otherwise, if conditions are not met)
+        elJournal.textContent = "Il te faut 25€ pour acheter le presse-agrumes !"; // Informe le joueur qu'il lui faut 25 euros (Informs the player that 25 euros are needed)
+    } // Ferme la condition d'achat du presse-agrumes (Closes the juicer purchase condition)
+} // Ferme la fonction "acheterPresseAgrumes" (Closes the "acheterPresseAgrumes" function)
+
 // Tire une météo aléatoire pour le jour suivant (Picks a random weather for the next day)
 function genererMeteo() { // Déclare la fonction "genererMeteo" (Declares the "genererMeteo" function)
     const hasard = Math.random(); // Génère un nombre aléatoire entre 0 et 1 (Generates a random number between 0 and 1)
@@ -143,6 +159,7 @@ function verifierDefaite() { // Déclare la fonction "verifierDefaite" (Declares
         elJournal.textContent = "💀 Game Over ! Tu n'as plus d'argent ni de citrons."; // Affiche le message de défaite (Displays the lose message)
         btnAcheter.disabled = true; // Désactive le bouton d'achat de citron (Disables the lemon buy button)
         btnParasol.disabled = true; // Désactive le bouton du parasol (Disables the umbrella button)
+        btnPresseAgrumes.disabled = true; // Désactive le bouton du presse-agrumes (Disables the juicer button)
         btnJourSuivant.disabled = true; // Désactive le bouton pour passer au jour suivant (Disables the next day button)
         btnRejouer.style.display = "inline-block"; // Fait apparaître le bouton Rejouer à l'écran (Makes the Replay button appear on screen)
     } // Ferme la condition de défaite (Closes the lose condition)
@@ -155,6 +172,7 @@ function rejouerPartie() { // Déclare la fonction "rejouerPartie" (Declares the
     stock = 0; // Remet le stock à 0 citron (Resets stock to 0 lemons)
     meteoActuelle = "Ensoleillé ☀️"; // Remet la météo initiale (Resets initial weather)
     aParasol = false; // Retire le parasol en remettant la variable sur faux (Removes the umbrella by setting the variable back to false)
+    aPresseAgrumes = false; // Retire le presse-agrumes en remettant la variable sur faux (Removes the juicer by setting the variable back to false)
     historique = []; // Vide le tableau de l'historique pour la nouvelle partie (Clears the history array for the new game)
     btnAcheter.disabled = false; // Réactive le bouton d'achat de citron (Re-enables the lemon buy button)
     btnJourSuivant.disabled = false; // Réactive le bouton pour lancer la journée (Re-enables the next day button)
@@ -182,9 +200,11 @@ function passerAuJourSuivant() { // Déclare la fonction "passerAuJourSuivant" (
     if (prix > 4) { // Si le prix dépasse 4 euros (If the price is greater than 4 euros)
         clientsPotentiels = Math.floor(clientsPotentiels / 2); // Divise les clients potentiels par 2 et arrondit vers le bas (Divides potential customers by 2 and rounds down)
     } // Ferme la condition prix élevé (Closes the high price condition)
-    const ventes = Math.min(clientsPotentiels, stock); // Calcule le nombre de verres vendus sans dépasser le stock (Calculates cups sold without exceeding stock)
+    const capaciteMax = aPresseAgrumes ? stock * 2 : stock; // Calcule le nombre maximal de verres possibles : double du stock avec presse-agrumes, sinon stock normal (Calculates max cups possible: double stock with juicer, else normal stock)
+    const ventes = Math.min(clientsPotentiels, capaciteMax); // Calcule le nombre de verres vendus sans dépasser la capacité (Calculates cups sold without exceeding capacity)
+    const citronsUtilises = aPresseAgrumes ? Math.ceil(ventes / 2) : ventes; // Calcule combien de citrons sont consommés pour ces ventes (Calculates how many lemons are used for these sales)
     const gains = ventes * prix; // Calcule l'argent gagné pendant la journée (Calculates money earned during the day)
-    stock = stock - ventes; // Retire les citrons vendus du stock (Removes sold lemons from stock)
+    stock = stock - citronsUtilises; // Retire les citrons consommés du stock (Removes consumed lemons from stock)
     argent = argent + gains; // Ajoute les gains à l'argent du joueur (Adds earnings to the player's money)
     const resumeJour = "Jour " + jour + " (" + meteoDuJour + ") : " + ventes + " ventes, +" + gains + "€"; // Prépare la ligne résumant la journée qui vient de finir (Prepares the summary line for the day that just ended)
     historique.push(resumeJour); // Ajoute cette ligne à la fin du tableau "historique" (Adds this line to the end of the "historique" array)
@@ -199,6 +219,7 @@ function passerAuJourSuivant() { // Déclare la fonction "passerAuJourSuivant" (
 // --- 4. ÉCOUTEURS D'ÉVÉNEMENTS ET DÉMARRAGE (EVENT LISTENERS AND STARTUP) ---
 btnAcheter.addEventListener("click", acheterCitron); // Lance "acheterCitron" quand on clique sur le bouton citron (Runs "acheterCitron" when clicking the lemon button)
 btnParasol.addEventListener("click", acheterParasol); // Lance "acheterParasol" quand on clique sur le bouton parasol (Runs "acheterParasol" when clicking the umbrella button)
+btnPresseAgrumes.addEventListener("click", acheterPresseAgrumes); // Lance "acheterPresseAgrumes" quand on clique sur le bouton presse-agrumes (Runs "acheterPresseAgrumes" when clicking the juicer button)
 btnJourSuivant.addEventListener("click", passerAuJourSuivant); // Lance "passerAuJourSuivant" quand on clique sur le bouton journée (Runs "passerAuJourSuivant" when clicking the day button)
 btnRejouer.addEventListener("click", rejouerPartie); // Lance "rejouerPartie" quand on clique sur le bouton rejouer (Runs "rejouerPartie" when clicking the replay button)
 btnEffacerSauvegarde.addEventListener("click", effacerSauvegarde); // Lance "effacerSauvegarde" quand on clique sur le bouton d'effacement (Runs "effacerSauvegarde" when clicking the clear button)
