@@ -15,6 +15,21 @@ body { /* Cible tout le corps de la page web (Targets the entire body of the web
     text-align: center; /* Centre le texte à l'intérieur de la boîte (Centers text inside the box) */
 } /* Ferme les règles du conteneur (Closes the conteneur rules) */
 
+.positif { /* Cible les valeurs positives du profit net (Targets positive net profit values) */
+    color: #16a34a; /* Applique un texte vert pour indiquer un gain (Applies green text to indicate a gain) */
+    font-weight: bold; /* Met la valeur en gras pour la mettre en valeur (Makes the value bold to highlight it) */
+} /* Ferme les règles positives (Closes positive rules) */
+
+.negatif { /* Cible les valeurs négatives du profit net (Targets negative net profit values) */
+    color: #dc2626; /* Applique un texte rouge pour indiquer une perte (Applies red text to indicate a loss) */
+    font-weight: bold; /* Met la valeur en gras pour la mettre en valeur (Makes the value bold to highlight it) */
+} /* Ferme les règles négatives (Closes negative rules) */
+
+.neutre { /* Cible une valeur nulle du profit net (Targets a zero net profit value) */
+    color: #4b5563; /* Applique un texte gris neutre (Applies neutral gray text) */
+    font-weight: bold; /* Met la valeur en gras pour la lisibilité (Makes the value bold for readability) */
+} /* Ferme les règles neutres (Closes neutral rules) */
+
 button { /* Cible tous les boutons de la page (Targets all buttons on the page) */
     background-color: #eab308; /* Colore les boutons en jaune citron (Colors buttons in lemon yellow) */
     border: none; /* Supprime la bordure grise par défaut (Removes the default gray border) */

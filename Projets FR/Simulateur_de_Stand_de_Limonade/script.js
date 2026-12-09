@@ -1,7 +1,7 @@
 // --- 1. VARIABLES DU JEU (GAME VARIABLES) ---
-const ARGENT_DEPART = 20;
+const ARGENT_DEPART = 20; // Définit le capital de départ en euros pour calculer le profit net (Defines starting capital in euros to calculate net profit)
 let jour = 1; // Crée la variable "jour" et démarre au jour 1 (Creates the "jour" variable and starts at day 1)
-let argent = 20; // Crée la variable "argent" et donne 20 euros au départ (Creates the "argent" variable and gives 20 euros at start)
+let argent = ARGENT_DEPART; // Crée la variable "argent" et donne 20 euros au départ (Creates the "argent" variable and gives 20 euros at start)
 let stock = 0; // Crée la variable "stock" et commence avec 0 citron (Creates the "stock" variable and starts with 0 lemons)
 let meteoActuelle = "Ensoleillé ☀️"; // Crée la variable "meteoActuelle" avec le temps du premier jour (Creates the "meteoActuelle" variable with the first day's weather)
 let aParasol = false; // Crée un booléen "aParasol" réglé sur faux car on n'a pas encore acheté le parasol (Creates a boolean "aParasol" set to false because we haven't bought the umbrella yet)
@@ -12,6 +12,7 @@ const CLE_SAUVEGARDE = "empireLimonadeSauvegarde"; // Définit le nom de la clé
 // --- 2. ÉLÉMENTS HTML (HTML ELEMENTS) ---
 const elJour = document.getElementById("jour"); // Récupère l'élément HTML qui affiche le jour (Gets the HTML element that displays the day)
 const elArgent = document.getElementById("argent"); // Récupère l'élément HTML qui affiche l'argent (Gets the HTML element that displays money)
+const elProfitNet = document.getElementById("profit-net"); // Récupère l'élément HTML qui affiche le profit net (Gets the HTML element that displays net profit)
 const elStock = document.getElementById("stock"); // Récupère l'élément HTML qui affiche le stock (Gets the HTML element that displays stock)
 const elMeteo = document.getElementById("meteo"); // Récupère l'élément HTML qui affiche la météo (Gets the HTML element that displays weather)
 const elEquipement = document.getElementById("equipement"); // Récupère l'élément HTML qui affiche les équipements (Gets the HTML element that displays equipment)
@@ -26,6 +27,22 @@ const btnRejouer = document.getElementById("btn-rejouer"); // Récupère le bout
 const btnEffacerSauvegarde = document.getElementById("btn-effacer-sauvegarde"); // Récupère le bouton pour effacer la sauvegarde (Gets the button to clear the save)
 
 // --- 3. FONCTIONS DU JEU (GAME FUNCTIONS) ---
+
+// Met à jour le texte et la couleur du profit net par rapport aux 20 € de départ (Updates net profit text and color compared to starting 20 €)
+function mettreAJourProfitNet() { // Déclare la fonction "mettreAJourProfitNet" (Declares the "mettreAJourProfitNet" function)
+    const profit = argent - ARGENT_DEPART; // Calcule la différence entre l'argent actuel et les 20 € de départ (Calculates the difference between current money and starting 20 €)
+    elProfitNet.classList.remove("positif", "negatif", "neutre"); // Retire les anciennes classes de couleur avant d'en appliquer une nouvelle (Removes old color classes before applying a new one)
+    if (profit > 0) { // Si le profit est supérieur à zéro (If profit is greater than zero)
+        elProfitNet.textContent = "+" + profit + " €"; // Affiche le profit avec un signe plus (Displays profit with a plus sign)
+        elProfitNet.classList.add("positif"); // Applique la classe verte pour un gain (Applies the green class for a gain)
+    } else if (profit < 0) { // Sinon, si le profit est inférieur à zéro (Otherwise, if profit is less than zero)
+        elProfitNet.textContent = profit + " €"; // Affiche le montant négatif en euros (Displays the negative amount in euros)
+        elProfitNet.classList.add("negatif"); // Applique la classe rouge pour une perte (Applies the red class for a loss)
+    } else { // Sinon, si le profit est exactement égal à zéro (Otherwise, if profit is strictly equal to zero)
+        elProfitNet.textContent = "0 €"; // Affiche zéro euro (Displays zero euros)
+        elProfitNet.classList.add("neutre"); // Applique la classe grise neutre (Applies the neutral gray class)
+    } // Ferme la condition du profit net (Closes the net profit condition)
+} // Ferme la fonction "mettreAJourProfitNet" (Closes the "mettreAJourProfitNet" function)
 
 // Synchronise l'état visuel des boutons d'équipement selon les variables booléennes (Syncs the visual state of equipment buttons based on boolean variables)
 function mettreAJourEtatEquipements() { // Déclare la fonction "mettreAJourEtatEquipements" (Declares the "mettreAJourEtatEquipements" function)
@@ -77,6 +94,7 @@ function mettreAJourEcran() { // Déclare la fonction "mettreAJourEcran" (Declar
     elArgent.textContent = argent; // Affiche la valeur actuelle de "argent" à l'écran (Displays the current value of "argent" on screen)
     elStock.textContent = stock; // Affiche la valeur actuelle de "stock" à l'écran (Displays the current value of "stock" on screen)
     elMeteo.textContent = meteoActuelle; // Affiche la météo actuelle à l'écran (Displays the current weather on screen)
+    mettreAJourProfitNet(); // Met à jour l'affichage et la couleur du profit net (Updates net profit display and color)
     afficherEquipements(); // Met à jour le texte des équipements possédés (Updates the text of owned equipment)
     mettreAJourEtatEquipements(); // Met à jour l'état activé/désactivé des boutons d'équipement (Updates the enabled/disabled state of equipment buttons)
     afficherHistorique(); // Met aussi à jour l'affichage de l'historique (Also updates the history display)
@@ -168,7 +186,7 @@ function verifierDefaite() { // Déclare la fonction "verifierDefaite" (Declares
 // Réinitialise toutes les données pour démarrer une nouvelle partie (Resets all data to start a new game)
 function rejouerPartie() { // Déclare la fonction "rejouerPartie" (Declares the "rejouerPartie" function)
     jour = 1; // Remet le jour à 1 (Resets the day to 1)
-    argent = 20; // Remet l'argent à 20 euros (Resets money to 20 euros)
+    argent = ARGENT_DEPART; // Remet l'argent à 20 euros (Resets money to 20 euros)
     stock = 0; // Remet le stock à 0 citron (Resets stock to 0 lemons)
     meteoActuelle = "Ensoleillé ☀️"; // Remet la météo initiale (Resets initial weather)
     aParasol = false; // Retire le parasol en remettant la variable sur faux (Removes the umbrella by setting the variable back to false)
