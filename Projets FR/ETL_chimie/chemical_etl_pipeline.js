@@ -1,5 +1,54 @@
-const rawSensorData = [
-    { id: "REACTOR_A", tempC: 25, ph: 7.0, status: "OK"},
-    { id: "REACTOR_B", tempC: -500, ph: 6.5, status: "ERR" },
-    { id: "REACTOR_C", tempC: 85, ph: 2.1, status: "OK" },
-]
+// 1. EXTRACT (Extraction des données brutes) (1. 추출 - 원시 데이터 가져오기)
+// On crée une liste (tableau) qui contient les relevés bruts des capteurs chimiques (화학 센서들의 원시 측정값이 담긴 리스트(배열)를 만듭니다)
+const rawSensorData = [ // Déclare une constante nommée rawSensorData contenant un tableau (배열을 담는 rawSensorData라는 상수를 선언합니다)
+  { id: "REACTOR_A", tempC: 25, ph: 7.0, status: "OK" }, // Premier objet : données normales (첫 번째 객체: 정상 데이터)
+  { id: "REACTOR_B", tempC: -500, ph: 6.5, status: "ERR" }, // Deuxième objet : température impossible (-500°C n'existe pas) (두 번째 객체: 불가능한 온도 - 영하 500도는 존재하지 않음)
+  { id: "REACTOR_A", tempC: 85, ph: 2.1, status: "OK" }, // Troisième objet : solution très acide (pH 2.1) (세 번째 객체: 매우 강한 산성 용액 - pH 2.1)
+  { id: "REACTOR_C", tempC: null, ph: 7.4, status: "MISSING" } // Quatrième objet : température manquante (null = vide) (네 번째 객체: 온도 데이터 누락 - null은 비어있음을 의미)
+]; // Ferme le tableau des données brutes (원시 데이터 배열을 닫습니다)
+
+// 2. TRANSFORM (Nettoyage et calcul) (2. 변환 - 데이터 정제 및 계산)
+// On crée une fonction qui va nettoyer et transformer les données (데이터를 정제하고 변환할 함수를 만듭니다)
+function processChemicalData(data) { // Déclare la fonction avec 'data' comme paramètre d'entrée ('data'를 입력 매개변수로 받는 함수를 선언합니다)
+  
+  // Étape 2a : Filtrer les données invalides (2a 단계: 유효하지 않은 데이터 걸러내기)
+  // .filter() garde uniquement les éléments qui respectent une condition (.filter()는 조건을 만족하는 요소만 남깁니다)
+  const validData = data.filter(row => { // Crée un nouveau tableau 'validData' en vérifiant chaque ligne 'row' (각 줄 'row'를 검사하여 'validData'라는 새 배열을 만듭니다)
+    const isTempValid = row.tempC !== null && row.tempC > -273.15; // Vérifie que la temp n'est pas vide ET est au-dessus du zéro absolu (온도가 비어있지 않고 절대영도보다 높은지 확인합니다)
+    const isPhValid = row.ph >= 0 && row.ph <= 14; // Vérifie que le pH est bien compris entre 0 et 14 (pH가 0에서 14 사이인지 확인합니다)
+    return isTempValid && isPhValid; // Garde la ligne uniquement si les DEUX conditions sont vraies (두 조건이 모두 참일 때만 해당 줄을 유지합니다)
+  }); // Ferme la fonction .filter() (.filter() 함수를 닫습니다)
+
+  // Étape 2b : Transformer les données propres (2b 단계: 정제된 데이터 변환하기)
+  // .map() modifie chaque élément du tableau pour créer un nouveau format (.map()은 배열의 각 요소를 수정하여 새로운 형식을 만듭니다)
+  const transformedData = validData.map(row => { // Parcourt chaque ligne valide pour la transformer (각 유효한 줄을 순회하며 변환합니다)
+    const tempKelvin = row.tempC + 273.15; // Convertit les degrés Celsius en Kelvin (섭씨 온도를 켈빈 온도로 변환합니다)
+    const isAcidicAlert = row.ph < 4.0; // Crée une alerte (true/false) si le pH est inférieur à 4 (pH가 4 미만이면 경고(true/false)를 생성합니다)
+    
+    return { // Retourne un nouvel objet propre et enrichi (깔끔하고 정보가 추가된 새 객체를 반환합니다)
+      reactorId: row.id, // Copie l'identifiant du réacteur (반응기 ID를 복사합니다)
+      temperatureK: Number(tempKelvin.toFixed(2)), // Arrondit à 2 décimales et garde le format nombre (소수점 둘째 자리까지 반올림하고 숫자 형식을 유지합니다)
+      phLevel: row.ph, // Copie la valeur du pH (pH 값을 복사합니다)
+      alert: isAcidicAlert ? "DANGER: ACIDE" : "NORMAL" // Si isAcidicAlert est vrai écrit DANGER, sinon NORMAL (경고가 참이면 DANGER, 아니면 NORMAL을 씁니다)
+    }; // Ferme le nouvel objet retourné (반환되는 새 객체를 닫습니다)
+  }); // Ferme la fonction .map() (.map() 함수를 닫습니다)
+
+  return transformedData; // Renvoie le tableau final nettoyé en sortie de la fonction (함수 출력으로 최종 정제된 배열을 반환합니다)
+} // Ferme la fonction processChemicalData (processChemicalData 함수를 닫습니다)
+
+// 3. LOAD (Chargement et affichage des résultats) (3. 적재 - 결과 불러오기 및 출력)
+// On crée une fonction pour afficher le rapport final (최종 보고서를 출력하기 위한 함수를 만듭니다)
+function loadToDashboard(cleanData) { // Déclare la fonction qui reçoit les données propres (정제된 데이터를 받는 함수를 선언합니다)
+  console.log("=== RAPPORT DU RÉACTEUR CHIMIQUE ==="); // Affiche un titre dans la console (콘솔에 제목을 출력합니다)
+  
+  // .forEach() exécute une action pour chaque élément de la liste (.forEach()는 리스트의 각 요소에 대해 동작을 실행합니다)
+  cleanData.forEach(item => { // Prend chaque élément 'item' un par un (각 요소 'item'을 하나씩 가져옵니다)
+    console.log( // Affiche les informations formatées dans la console (형식화된 정보를 콘솔에 출력합니다)
+      `Réacteur: ${item.reactorId} | Temp: ${item.temperatureK}K | pH: ${item.phLevel} | Statut: ${item.alert}` // Utilise les backticks `` pour insérer les variables avec ${} (백틱 ``을 사용하여 ${}로 변수를 삽입합니다)
+    ); // Ferme console.log (console.log를 닫습니다)
+  }); // Ferme .forEach() (.forEach()를 닫습니다)
+} // Ferme la fonction loadToDashboard (loadToDashboard 함수를 닫습니다)
+
+// EXÉCUTION DU PIPELINE (Exécution du programme) (파이프라인 실행 - 프로그램 작동)
+const cleanChemicalData = processChemicalData(rawSensorData); // Appelle la fonction de nettoyage et stocke le résultat (정제 함수를 호출하고 결과를 저장합니다)
+loadToDashboard(cleanChemicalData); // Appelle la fonction d'affichage avec les données propres (정제된 데이터로 출력 함수를 호출합니다)
