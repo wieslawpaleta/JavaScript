@@ -1,42 +1,73 @@
-const fs = require('fs');
-const { parse } = require('path');
+// IMPORTATION DU MODULE FICHIER (파일 모듈 가져오기)
+const fs = require('fs'); // Charge le module 'fs' pour lire et écrire des fichiers sur l'ordinateur (컴퓨터에서 파일을 읽고 쓰기 위해 'fs' 모듈을 불러옵니다)
 
-function extractFromCSV(filePath) {
-    const fileContent = fs.readFileSync(filePath, 'utf-8');
-    const lines = fileContent.trim().split('\n');
-    const dataLines = lines.slice(1);
+// 1. EXTRACT : Lire le fichier CSV (1. 추출 : CSV 파일 읽기)
+function extractFromCSV(filePath) { // Déclare la fonction qui lit le fichier CSV (CSV 파일을 읽는 함수를 선언합니다)
+  const fileContent = fs.readFileSync(filePath, 'utf-8'); // Lit tout le contenu du fichier CSV en texte UTF-8 (UTF-8 텍스트로 CSV 파일 전체 내용을 읽습니다)
+  const lines = fileContent.trim().split('\n'); // Enlève les espaces aux extrémités et découpe par ligne (양끝 공백을 제거하고 줄바꿈으로 나눕니다)
+  const dataLines = lines.slice(1); // Ignore la première ligne (les titres des colonnes) et garde les données (첫 번째 줄(열 제목)을 건너뛰고 데이터를 남깁니다)
 
-    return dataLines.map(line => {
-        const columns = line.split(',');
-        const parsedTemp = columns[1] === '' ? null : Number(columns[1]);
+  return dataLines.map(line => { // Transforme chaque ligne de texte en objet JavaScript (각 텍스트 줄을 JavaScript 객체로 변환합니다)
+    const columns = line.split(','); // Coupe la ligne à chaque virgule pour séparer les colonnes (열을 나누기 위해 쉼표마다 줄을 자릅니다)
+    const parsedTemp = columns[1] === '' ? null : Number(columns[1]); // Met null si la température est vide, sinon convertit le texte en nombre (온도가 비어있으면 null을 넣고, 아니면 텍스트를 숫자로 바꿉니다)
 
-        return {
-            id: columns[0].trim(),
-            tempC: parsedTemp,
-            ph: Number(columns[2]),
-            status: columns[3].trim()
-        };
-    });
-}
+    return { // Retourne un objet propre pour cette mesure (이 측정값에 대한 깔끔한 객체를 반환합니다)
+      id: columns[0].trim(), // Récupère l'ID du réacteur sans espaces (공백 없이 반응기 ID를 가져옵니다)
+      tempC: parsedTemp, // Garde la température en Celsius ou null (섭씨 온도 또는 null을 유지합니다)
+      ph: Number(columns[2]), // Convertit le pH en nombre (pH를 숫자로 변환합니다)
+      status: columns[3].trim() // Nettoie le statut des espaces inutiles (상태 값의 불필요한 공백을 정리합니다)
+    }; // Ferme l'objet retourné (반환되는 객체를 닫습니다)
+  }); // Ferme la méthode .map() (.map() 메서드를 닫습니다)
+} // Ferme la fonction extractFromCSV (extractFromCSV 함수를 닫습니다)
 
-function processChemicalData(data) {
-    const cleanRows = data
-        .filter(row => row.tempC !== null && row.tempC > -273.15 && row.ph >= 0 && row.ph <= 14)
-        .map(row => ({
-            reactorId: row.id,
-            temperatureK: Number((row.tempC + 273.15).toFixed(2)),
-            phLevel: row.ph,
-            alert: row.ph < 4.0 ? "DANGER: ACID" : "NORMAL"
-        }));
+// 2. TRANSFORM : Nettoyer les données et calculer la moyenne par réacteur (2. 변환 : 데이터 정제 및 반응기별 평균 계산)
+function processChemicalData(data) { // Déclare la fonction de nettoyage et de transformation (정제 및 변환 함수를 선언합니다)
+  const cleanRows = data // Commence le traitement sur les données brutes (원시 데이터에 대한 처리를 시작합니다)
+    .filter(row => row.tempC !== null && row.tempC > -273.15 && row.ph >= 0 && row.ph <= 14) // Garde uniquement les lignes valides (유효한 줄만 남깁니다)
+    .map(row => ({ // Crée un nouvel objet enrichi pour chaque mesure valide (유효한 각 측정값마다 새 객체를 만듭니다)
+      reactorId: row.id, // Garde l'identifiant du réacteur (반응기 ID를 유지합니다)
+      temperatureK: Number((row.tempC + 273.15).toFixed(2)), // Convertit en Kelvin et arrondit à 2 décimales (켈빈으로 변환하고 소수점 둘째 자리까지 반올림합니다)
+      phLevel: row.ph, // Garde la valeur du pH (pH 값을 유지합니다)
+      alert: row.ph < 4.0 ? "DANGER: ACIDE" : "NORMAL" // Ajoute une alerte si le pH est inférieur à 4 (pH가 4 미만이면 경고를 추가합니다)
+    })); // Ferme le .map() (.map()을 닫습니다)
 
-    const groupedTemps = cleanRows.reduce((acc, item) => {
-        if (!acc[item.reactorId]) {
-            acc[item.reactorId] = { sumK: 0, count: 0 };
-        }
-        acc[item.reactorId].sumK += item.temperatureK;
-        acc[item.reactorId].count += 1;
-        return acc;
-    }, {});
+  // Regroupe les températures en Kelvin par réacteur avec .reduce() (.reduce()로 반응기별 켈빈 온도를 그룹화합니다)
+  const groupedTemps = cleanRows.reduce((acc, item) => { // 'acc' est l'accumulateur (objet qui garde le cumul), 'item' est la ligne courante ('acc'는 누적 객체이고, 'item'은 현재 줄입니다)
+    if (!acc[item.reactorId]) { // Vérifie si ce réacteur n'a pas encore été vu dans 'acc' ('acc'에 이 반응기가 아직 없는지 확인합니다)
+      acc[item.reactorId] = { sumK: 0, count: 0 }; // Initialise la somme (sumK) et le compteur (count) à 0 (합계(sumK)와 개수(count)를 0으로 초기화합니다)
+    } // Ferme le bloc if (if 블록을 닫습니다)
+    acc[item.reactorId].sumK += item.temperatureK; // Ajoute la température en Kelvin de cette mesure au total (이 측정값의 켈빈 온도를 총합에 더합니다)
+    acc[item.reactorId].count += 1; // Augmente le compteur de mesures de 1 pour ce réacteur (이 반응기의 측정 횟수를 1 늘립니다)
+    return acc; // Renvoie l'accumulateur mis à jour pour l'itération suivante (다음 반복을 위해 업데이트된 누적 객체를 반환합니다)
+  }, {}); // {} est la valeur initiale de l'accumulateur : un objet vide ({}는 누적 객체의 초기값인 빈 객체입니다)
 
-    const 
-}
+  // Transforme les totaux regroupés en moyenne par réacteur (그룹화된 합계를 반응기별 평균으로 변환합니다)
+  const averageByReactor = {}; // Crée un objet vide pour stocker les moyennes finales (최종 평균을 저장할 빈 객체를 만듭니다)
+  for (const reactorId in groupedTemps) { // Parcourt chaque clé (chaque nom de réacteur) dans groupedTemps (groupedTemps의 각 키(반응기 이름)를 순회합니다)
+    const { sumK, count } = groupedTemps[reactorId]; // Extrait sumK et count de l'objet du réacteur (반응기 객체에서 sumK와 count를 꺼냅니다)
+    averageByReactor[reactorId] = { // Crée une entrée claire pour ce réacteur (이 반응기에 대한 깔끔한 항목을 만듭니다)
+      averageTempK: Number((sumK / count).toFixed(2)), // Calcule la moyenne (somme / count) et arrondit à 2 décimales (평균(합계 / 개수)을 계산하고 소수점 둘째 자리까지 반올림합니다)
+      validReadingsCount: count // Indique combien de mesures valides ont servi au calcul (계산에 사용된 유효 측정 횟수를 표시합니다)
+    }; // Ferme l'objet du réacteur (반응기 객체를 닫습니다)
+  } // Ferme la boucle for...in (for...in 반복문을 닫습니다)
+
+  return { // Renvoie à la fois les mesures nettoyées et les moyennes par réacteur (정제된 측정값과 반응기별 평균을 함께 반환합니다)
+    readings: cleanRows, // Liste des mesures propres (깔끔한 측정값 목록)
+    averagesByReactor: averageByReactor // Résumé des moyennes par réacteur (반응기별 평균 요약)
+  }; // Ferme l'objet retourné (반환되는 객체를 닫습니다)
+} // Ferme la fonction processChemicalData (processChemicalData 함수를 닫습니다)
+
+// 3. LOAD : Afficher les moyennes et sauvegarder le rapport complet (3. 적재 : 평균 출력 및 전체 보고서 저장)
+function savePipelineOutput(pipelineResult, outputPath) { // Déclare la fonction qui affiche et sauvegarde le résultat (결과를 출력하고 저장하는 함수를 선언합니다)
+  console.log("=== MOYENNE DE TEMPÉRATURE PAR RÉACTEUR ==="); // Affiche un titre dans la console (콘솔에 제목을 출력합니다)
+  console.table(pipelineResult.averagesByReactor); // Affiche les moyennes sous forme de tableau lisible (평균값을 읽기 쉬운 표 형태로 출력합니다)
+
+  const jsonOutput = JSON.stringify(pipelineResult, null, 2); // Convertit tout l'objet résultat en texte JSON lisible (전체 결과 객체를 읽기 쉬운 JSON 텍스트로 변환합니다)
+  fs.writeFileSync(outputPath, jsonOutput, 'utf-8'); // Écrit le fichier JSON sur le disque (디스크에 JSON 파일을 씁니다)
+  console.log(`Rapport complet sauvegardé dans : ${outputPath}`); // Confirme la création du fichier (파일 생성을 확인합니다)
+} // Ferme la fonction savePipelineOutput (savePipelineOutput 함수를 닫습니다)
+
+// EXÉCUTION DU PIPELINE COMPLET (전체 파이프라인 실행)
+const rawData = extractFromCSV('./capteurs.csv'); // Étape 1 : lit le fichier CSV (1단계: CSV 파일을 읽습니다)
+const processedData = processChemicalData(rawData); // Étape 2 : nettoie les données et calcule les moyennes (2단계: 데이터를 정제하고 평균을 계산합니다)
+savePipelineOutput(processedData, './rapport_chimique.json'); // Étape 3 : affiche les moyennes et sauvegarde le JSON (3단계: 평균을 출력하고 JSON을 저장합니다)
