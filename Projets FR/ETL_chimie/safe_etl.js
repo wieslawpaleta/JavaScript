@@ -1,5 +1,6 @@
 // IMPORTATION DU MODULE FICHIER (파일 모듈 가져오기)
 const fs = require('fs'); // Charge le module 'fs' pour lire et écrire des fichiers sur l'ordinateur (컴퓨터에서 파일을 읽고 쓰기 위해 'fs' 모듈을 불러옵니다)
+const { parse } = require('path');
 
 // 1. EXTRACT : Lire le fichier CSV en toute sécurité (1. 추출 : CSV 파일을 안전하게 읽기)
 function extractFromCSV(filePath) { // Déclare la fonction qui lit le fichier CSV (CSV 파일을 읽는 함수를 선언합니다)
@@ -23,3 +24,44 @@ function extractFromCSV(filePath) { // Déclare la fonction qui lit le fichier C
     if (columns.length < 4) { // Vérifie qu'il y a bien 4 colonnes attendues (예상한 4개 열이 있는지 확인합니다)
       throw new Error(`Ligne CSV mal formée à l'index ${index + 2} : "${line}"`); // Signale exactement quelle ligne pose problème (문제가 되는 줄 번호를 정확히 알립니다)
     } // Ferme le bloc if (if 블록을 닫습니다)
+
+    const rawTemp = columns[1].trim(); // Nettoie les espaces de la colonne température (온도 열의 공백을 정리합니다)
+    const parsedTemp = rawTemp === '' ? null : Number(rawTemp); // Met null si vide, sinon convertit en nombre (비어있으면 null, 아니면 숫자로 변환합니다)
+    if (parsedTemp !== null && Number.isNaN(parsedTemp)) { // Vérifie que la température n'est pas un texte illisible (온도가 읽을 수 없는 문자가 아닌지 확인합니다)
+      throw new Error(`Température invalide ligne ${index + 2} : "${rawTemp}"`); // Signale une température non numérique (숫자가 아닌 온도를 알립니다)
+    } // Ferme le bloc if (if 블록을 닫습니다)
+
+    const parsedPh = Number(columns[2].trim()); // Convertit le pH en nombre après nettoyage (공백 정리 후 pH를 숫자로 변환합니다)
+    if (Number.isNaN(parsedPh)) { // Vérifie que le pH est un nombre valide (pH가 유효한 숫자인지 확인합니다)
+      throw new Error(`pH invalide ligne ${index + 2} : "${columns[2]}"`); // Signale un pH non numérique (숫자가 아닌 pH를 알립니다)
+    } // Ferme le bloc if (if 블록을 닫습니다)
+
+    return { // Retourne l'objet validé pour cette ligne (이 줄에 대해 검증된 객체를 반환합니다)
+      id: columns[0].trim(), // Identifiant du réacteur (반응기 ID)
+      tempC: parsedTemp, // Température en Celsius ou null (섭씨 온도 또는 null)
+      ph: parsedPh, // Valeur numérique du pH (숫자형 pH 값)
+      status: columns[3].trim() // Statut nettoyé (정리된 상태)
+    }; // Ferme l'objet retourné (반환되는 객체를 닫습니다)
+  }); // Ferme la méthode .map() (.map() 메서드를 닫습니다)
+} // Ferme la fonction extractFromCSV (extractFromCSV 함수를 닫습니다)
+
+// 2. TRANSFORM : Nettoyer et calculer la moyenne par réacteur (2. 변환 : 데이터 정제 및 반응기별 평균 계산)
+function processChemicalData(data) { // Déclare la fonction de transformation (변환 함수를 선언합니다)
+  const cleanRows = data // Démarre le filtrage et la conversion (필터링과 변환을 시작합니다)
+    .filter(row => row.tempC !== null && row.tempC > -273.15 && row.ph >= 0 && row.ph <= 14) // Garde uniquement les mesures physiquement valides (물리적으로 유효한 측정값만 남깁니다)
+    .map(row => ({ // Crée un objet enrichi par mesure (측정값마다 새 객체를 만듭니다)
+      reactorId: row.id, // ID du réacteur (반응기 ID)
+      temperatureK: Number((row.tempC + 273.15).toFixed(2)), // Conversion en Kelvin arrondie (반올림된 켈빈 온도)
+      phLevel: row.ph, // Niveau de pH (pH 수치)
+      alert: row.ph < 4.0 ? "DANGER: ACIDE" : "NORMAL" // Alerte acide si pH inférieur à 4 (pH가 4 미만이면 산성 경고)
+    })); // Ferme le .map() (.map()을 닫습니다)
+
+  const groupedTemps = cleanRows.reduce((acc, item) => { // Regroupe les températures par réacteur (반응기별로 온도를 묶습니다)
+    if (!acc[item.reactorId]) { // Initialise le groupe si c'est la première fois (처음 보는 반응기면 그룹을 초기화합니다)
+      acc[item.reactorId] = { sumK: 0, count: 0 }; // Somme et compteur à 0 (합계와 개수를 0으로 설정합니다)
+    } // Ferme le bloc if (if 블록을 닫습니다)
+    acc[item.reactorId].sumK += item.temperatureK; // Ajoute la température au total (총합에 온도를 더합니다)
+    acc[item.reactorId].count += 1; // Incrémente le compteur (개수를 1 늘립니다)
+    return acc; // Retourne l'accumulateur (누적 객체를 반환합니다)
+  }, {}); // Valeur initiale : objet vide (초기값: 빈 객체)
+}
