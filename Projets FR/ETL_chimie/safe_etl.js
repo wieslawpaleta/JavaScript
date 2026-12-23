@@ -1,6 +1,5 @@
 // IMPORTATION DU MODULE FICHIER (파일 모듈 가져오기)
 const fs = require('fs'); // Charge le module 'fs' pour lire et écrire des fichiers sur l'ordinateur (컴퓨터에서 파일을 읽고 쓰기 위해 'fs' 모듈을 불러옵니다)
-const { parse } = require('path');
 
 // 1. EXTRACT : Lire le fichier CSV en toute sécurité (1. 추출 : CSV 파일을 안전하게 읽기)
 function extractFromCSV(filePath) { // Déclare la fonction qui lit le fichier CSV (CSV 파일을 읽는 함수를 선언합니다)
@@ -64,4 +63,39 @@ function processChemicalData(data) { // Déclare la fonction de transformation (
     acc[item.reactorId].count += 1; // Incrémente le compteur (개수를 1 늘립니다)
     return acc; // Retourne l'accumulateur (누적 객체를 반환합니다)
   }, {}); // Valeur initiale : objet vide (초기값: 빈 객체)
-}
+
+  const averageByReactor = {}; // Objet qui contiendra les moyennes finales (최종 평균을 담을 객체)
+  for (const reactorId in groupedTemps) { // Parcourt chaque réacteur (각 반응기를 순회합니다)
+    const { sumK, count } = groupedTemps[reactorId]; // Récupère somme et compteur (합계와 개수를 꺼냅니다)
+    averageByReactor[reactorId] = { // Enregistre la moyenne calculée (계산된 평균을 저장합니다)
+      averageTempK: Number((sumK / count).toFixed(2)), // Moyenne en Kelvin (켈빈 평균)
+      validReadingsCount: count // Nombre de mesures valides (유효 측정 횟수)
+    }; // Ferme l'objet du réacteur (반응기 객체를 닫습니다)
+  } // Ferme la boucle for...in (for...in 반복문을 닫습니다)
+
+  return { readings: cleanRows, averagesByReactor: averageByReactor }; // Renvoie les mesures et les moyennes (측정값과 평균을 함께 반환합니다)
+} // Ferme la fonction processChemicalData (processChemicalData 함수를 닫습니다)
+
+// 3. LOAD : Sauvegarder le rapport JSON en toute sécurité (3. 적재 : JSON 보고서를 안전하게 저장)
+function savePipelineOutput(pipelineResult, outputPath) { // Déclare la fonction de sauvegarde (저장 함수를 선언합니다)
+  console.log("=== MOYENNE DE TEMPÉRATURE PAR RÉACTEUR ==="); // Affiche le titre (제목을 출력합니다)
+  console.table(pipelineResult.averagesByReactor); // Affiche le tableau des moyennes (평균 표를 출력합니다)
+
+  const jsonOutput = JSON.stringify(pipelineResult, null, 2); // Convertit l'objet en JSON lisible (객체를 읽기 쉬운 JSON으로 변환합니다)
+  fs.writeFileSync(outputPath, jsonOutput, 'utf-8'); // Écrit le fichier sur le disque (디스크에 파일을 씁니다)
+  console.log(`Rapport complet sauvegardé dans : ${outputPath}`); // Confirme la sauvegarde (저장을 확인합니다)
+} // Ferme la fonction savePipelineOutput (savePipelineOutput 함수를 닫습니다)
+
+// 4. RUNNER : Exécution protégée par try / catch (4. 실행기 : try / catch로 보호된 실행)
+function runPipeline(inputPath, outputPath) { // Encapsule tout le pipeline dans un bloc sécurisé (전체 파이프라인을 안전한 블록으로 감쌉니다)
+  try { // Démarre la zone surveillée pour les erreurs (오류를 감시하는 구간을 시작합니다)
+    const rawData = extractFromCSV(inputPath); // Étape 1 : extraction et validation du CSV (1단계: CSV 추출 및 검증)
+    const processedData = processChemicalData(rawData); // Étape 2 : nettoyage, conversion et moyennes (2단계: 정제, 변환 및 평균 계산)
+    savePipelineOutput(processedData, outputPath); // Étape 3 : affichage et écriture du rapport (3단계: 출력 및 보고서 저장)
+  } catch (error) { // Attrape toute erreur survenue dans try (try 안에서 발생한 모든 오류를 잡습니다)
+    console.error("[ERREUR PIPELINE]", error.message); // Affiche un message d'erreur clair sur la sortie d'erreur (오류 출력에 명확한 오류 메시지를 표시합니다)
+    process.exitCode = 1; // Indique au système que le script a échoué (스크립트가 실패했음을 시스템에 알립니다)
+  } // Ferme le bloc catch (catch 블록을 닫습니다)
+} // Ferme la fonction runPipeline (runPipeline 함수를 닫습니다)
+
+runPipeline('./capteurs.csv', './rapport_chimique.json'); // Lance le pipeline avec les chemins par défaut (기본 경로로 파이프라인을 실행합니다)

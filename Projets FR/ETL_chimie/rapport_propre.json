@@ -1,0 +1,14 @@
+[
+  {
+    "reactorId": "REACTOR_A",
+    "temperatureK": 298.15,
+    "phLevel": 7,
+    "alert": "NORMAL"
+  },
+  {
+    "reactorId": "REACTOR_A",
+    "temperatureK": 358.15,
+    "phLevel": 2.1,
+    "alert": "DANGER: ACIDE"
+  }
+]
