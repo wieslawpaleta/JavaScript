@@ -76,6 +76,19 @@ function processChemicalData(data) { // Déclare la fonction de transformation (
   return { readings: cleanRows, averagesByReactor: averageByReactor }; // Renvoie les mesures et les moyennes (측정값과 평균을 함께 반환합니다)
 } // Ferme la fonction processChemicalData (processChemicalData 함수를 닫습니다)
 
+
+function converrtReadingsToCSV(readings) {
+  const headers = ['reactorId', 'temperatureK', 'phLevel', 'alert'];
+  const escapeCsvField = value => {
+    const str = String(value);
+    return /[",\n\r]/.test(str) ? 
+  }
+}
+
+
+
+
+
 // 3. LOAD : Sauvegarder le rapport JSON en toute sécurité (3. 적재 : JSON 보고서를 안전하게 저장)
 function savePipelineOutput(pipelineResult, outputPath) { // Déclare la fonction de sauvegarde (저장 함수를 선언합니다)
   console.log("=== MOYENNE DE TEMPÉRATURE PAR RÉACTEUR ==="); // Affiche le titre (제목을 출력합니다)
