@@ -1,63 +1,45 @@
 <!DOCTYPE html> <!-- Indique au navigateur que c'est un fichier HTML5 moderne. (브라우저에 이것이 최신 HTML5 파일임을 알려줍니다.) -->
-<html lang="fr"> <!-- Début de la page web, la langue principale est le français. (웹 페이지의 시작, 기본 언어는 프랑스어입니다.) -->
-<head> <!-- L'en-tête contient les réglages invisibles de la page. (head에는 페이지의 보이지 않는 설정들이 들어갑니다.) -->
-    <meta charset="UTF-8"> <!-- Permet d'afficher correctement les accents français et le coréen. (프랑스어 악센트와 한국어가 깨지지 않게 해줍니다.) -->
-    <title>Analyseur Électoral - Portfolio</title> <!-- Le titre affiché dans l'onglet du navigateur. (브라우저 탭에 표시되는 제목입니다.) -->
-    
-    <!-- On importe Chart.js depuis internet pour dessiner notre graphique facilement. (그래프를 쉽게 그리기 위해 인터넷에서 Chart.js를 가져옵니다.) -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<html lang="fr"> <!-- Début de la page web en français. (프랑스어로 된 웹 페이지의 시작) -->
+<head> <!-- L'en-tête avec les réglages invisibles. (보이지 않는 설정이 들어가는 head) -->
+    <meta charset="UTF-8"> <!-- Permet d'afficher les accents français et le coréen. (프랑스어 악센트와 한국어가 깨지지 않게 함) -->
+    <title>Analyseur Électoral CSV - Portfolio</title> <!-- Le titre de l'onglet. (탭 제목) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Importe la bibliothèque de graphiques. (그래프 라이브러리 가져오기) -->
 
-    <style> /* Le CSS : c'est le "maquillage" qui rend la page jolie. (CSS: 페이지를 예쁘게 꾸미는 디자인 코드입니다.) */
-        body { /* Style pour toute la page. (페이지 전체 스타일) */
-            font-family: Arial, sans-serif; /* Police d'écriture simple. (기본 글꼴) */
-            background-color: #f4f4f9; /* Couleur de fond gris très clair. (아주 연한 회색 배경) */
-            color: #333; /* Couleur du texte gris foncé. (어두운 회색 글씨) */
-            max-width: 700px; /* Largeur maximale de la page. (페이지 최대 너비) */
-            margin: 40px auto; /* Centre la page au milieu de l'écran. (화면을 가운데 정렬) */
-            padding: 20px; /* Espace intérieur autour du contenu. (내용 주변의 내부 여백) */
-            background: white; /* Fond blanc pour la boîte principale. (메인 상자의 흰색 배경) */
-            border-radius: 10px; /* Arrondit les coins de la boîte. (상자 모서리를 둥글게) */
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Ajoute une petite ombre. (작은 그림자 추가) */
-        }
-        h1 { text-align: center; color: #2c3e50; } /* Centre le titre en bleu foncé. (제목을 어두운 파란색으로 가운데 정렬) */
-        .controles { text-align: center; margin-bottom: 20px; } /* Centre le menu déroulant. (드롭다운 메뉴를 가운데 정렬) */
-        select { padding: 8px; font-size: 16px; border-radius: 5px; } /* Style du menu déroulant. (드롭다운 메뉴 스타일) */
-        .resume { /* Style de la boîte qui affiche le gagnant. (승자를 보여주는 상자 스타일) */
-            background-color: #e8f4f8; /* Fond bleu très clair. (아주 연한 파란색 배경) */
-            padding: 15px; /* Espace à l'intérieur. (내부 여백) */
-            border-radius: 8px; /* Coins arrondis. (둥근 모서리) */
-            margin-top: 20px; /* Espace au-dessus. (위쪽 여백) */
-            text-align: center; /* Texte centré. (텍스트 가운데 정렬) */
-            font-size: 18px; /* Taille du texte. (글자 크기) */
-        }
-    </style> <!-- Fin du CSS. (CSS 끝) -->
-</head> <!-- Fin de l'en-tête. (head 끝) -->
+    <style> /* Le CSS pour le design. (디자인을 위한 CSS) */
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; max-width: 700px; margin: 40px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .controles { text-align: center; margin-bottom: 20px; padding: 15px; background: #fafafa; border: 1px dashed #ccc; border-radius: 8px; } /* Boîte pointillée pour les contrôles. (컨트롤을 위한 점선 상자) */
+        select, input[type="file"] { padding: 8px; font-size: 14px; border-radius: 5px; margin: 5px; } /* Style pour le menu et le bouton de fichier. (메뉴와 파일 버튼 스타일) */
+        .resume { background-color: #e8f4f8; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center; font-size: 18px; }
+    </style>
+</head>
 
-<body> <!-- Le corps de la page : tout ce que l'utilisateur voit. (body: 사용자가 화면에서 보는 모든 내용) -->
+<body> <!-- Début de la partie visible. (화면에 보이는 부분 시작) -->
 
-    <h1>📊 Tableau de Bord Électoral</h1> <!-- Le grand titre en haut de la page. (페이지 상단의 큰 제목) -->
+    <h1>📊 Tableau de Bord Électoral</h1> <!-- Titre principal. (메인 제목) -->
 
-    <div class="controles"> <!-- Une boîte pour ranger notre filtre. (필터를 넣어둘 상자) -->
-        <label for="filtreVille">Filtrer par ville : </label> <!-- Le texte à côté du menu. (메뉴 옆의 텍스트) -->
-        <!-- Un menu déroulant (<select>). L'attribut "id" permet à JavaScript de le trouver. (드롭다운 메뉴. id로 자바스크립트가 찾을 수 있게 함) -->
-        <select id="filtreVille">
-            <option value="Toutes">Toutes les villes</option> <!-- Option 1 : voir tout. (옵션 1: 모든 도시 보기) -->
-            <option value="Paris">Paris</option> <!-- Option 2 : Paris seulement. (옵션 2: 파리만 보기) -->
-            <option value="Lyon">Lyon</option> <!-- Option 3 : Lyon seulement. (옵션 3: 리옹만 보기) -->
-            <option value="Marseille">Marseille</option> <!-- Option 4 : Marseille seulement. (옵션 4: 마르세유만 보기) -->
-        </select>
+    <div class="controles"> <!-- Zone des boutons et menus. (버튼 및 메뉴 구역) -->
+        <!-- NOUVEAU : Le bouton pour importer un fichier CSV. accept=".csv" force le choix d'un fichier CSV. (신규: CSV 파일 불러오기 버튼. accept=".csv"는 CSV 파일만 고르게 함) -->
+        <div>
+            <label for="inputCSV"><b>1. Importer un fichier CSV :</b></label>
+            <input type="file" id="inputCSV" accept=".csv"> <!-- L'outil HTML magique pour choisir un fichier sur l'ordinateur. (컴퓨터에서 파일을 선택하는 HTML 도구) -->
+        </div>
+        <br> <!-- Saut de ligne. (줄바꿈) -->
+        <div>
+            <label for="filtreVille"><b>2. Filtrer par ville :</b></label>
+            <select id="filtreVille"> <!-- Le menu déroulant des villes. (도시 드롭다운 메뉴) -->
+                <option value="Toutes">Toutes les villes</option> <!-- Option par défaut. (기본 옵션) -->
+            </select>
+        </div>
     </div>
 
-    <!-- C'est une toile de peinture vide (<canvas>) où Chart.js va dessiner notre graphique. (Chart.js가 그래프를 그릴 빈 캔버스입니다.) -->
-    <canvas id="monGraphique" width="400" height="200"></canvas>
+    <canvas id="monGraphique" width="400" height="200"></canvas> <!-- La toile pour le graphique. (그래프를 그릴 캔버스) -->
+    <div class="resume" id="zoneResume"></div> <!-- La boîte pour le texte du gagnant. (승자 텍스트 상자) -->
 
-    <!-- Une boîte vide où JavaScript va écrire le nom du gagnant et le total des votes. (자바스크립트가 승자 이름과 총 투표수를 적어줄 빈 상자) -->
-    <div class="resume" id="zoneResume"></div>
+    <script> // Début du JavaScript. (자바스크립트 시작)
 
-    <script> // Début du code JavaScript ! (자바스크립트 코드 시작!)
-
-        // 1. Nos données brutes (avec un peu plus de votes pour que le graphique soit intéressant). (1. 원시 데이터: 그래프가 흥미롭도록 투표를 조금 더 추가함)
-        const votes = [
+        // 1. Données de départ (utilisées avant que l'utilisateur n'importe un fichier CSV). (1. 초기 데이터: 사용자가 CSV를 올리기 전에 사용됨)
+        let votes = [ // On utilise "let" (et non "const") car on va remplacer cette liste quand un CSV sera importé ! (CSV를 불러올 때 이 목록을 바꿀 것이므로 const 대신 let 사용!)
             { candidat: "Parti A", ville: "Paris" },
             { candidat: "Parti B", ville: "Lyon" },
             { candidat: "Parti A", ville: "Marseille" },
@@ -65,43 +47,130 @@
             { candidat: "Parti A", ville: "Lyon" },
             { candidat: "Parti B", ville: "Paris" },
             { candidat: "Parti A", ville: "Paris" },
-            { candidat: "Parti C", ville: "Marseille" },
-            { candidat: "Parti B", ville: "Marseille" },
-            { candidat: "Parti C", ville: "Lyon" },
-            { candidat: "Parti A", ville: "Paris" },
-            { candidat: "Parti B", ville: "Lyon" }
-        ]; // Fin de la liste des votes. (투표 목록 끝)
+            { candidat: "Parti C", ville: "Marseille" }
+        ];
 
-        // Variable vide qui va stocker notre graphique pour pouvoir le détruire et le redessiner quand on change de ville. (도시를 바꿀 때 기존 그래프를 지우고 다시 그리기 위해 저장할 빈 변수)
-        let graphiqueActuel = null;
+        let graphiqueActuel = null; // Stocke le graphique actuel. (현재 그래프 저장)
 
-        // On crée la fonction principale qui met à jour toute la page selon la ville choisie. (선택한 도시에 따라 페이지 전체를 업데이트하는 메인 함수 생성)
-        function mettreAJourDashboard(villeChoisie) {
-            
-            // A. FILTRAGE DES DONNÉES (A. 데이터 필터링)
-            // On prépare une liste qui contiendra seulement les votes qui nous intéressent. (우리가 원하는 투표만 담을 목록 준비)
-            let votesFiltres = [];
+        // 2. NOUVELLE FONCTION : Mettre à jour les options du menu déroulant selon les villes présentes dans les données. (2. 신규 함수: 데이터에 있는 도시에 따라 드롭다운 메뉴 옵션 자동 업데이트)
+        function mettreAJourMenuVilles() {
+            const menuVille = document.getElementById("filtreVille"); // On attrape le menu déroulant. (드롭다운 메뉴 잡기)
+            menuVille.innerHTML = '<option value="Toutes">Toutes les villes</option>'; // On efface tout sauf "Toutes les villes". ("모든 도시"만 남기고 다 지움)
 
-            if (villeChoisie === "Toutes") { // Si l'utilisateur a choisi "Toutes les villes"... (만약 사용자가 "모든 도시"를 선택했다면...)
-                votesFiltres = votes; // On prend absolument tous les votes. (모든 투표를 그대로 가져옴)
-            } else { // Sinon (si une ville précise est choisie)... (그렇지 않고 특정 도시를 선택했다면...)
-                // .filter() regarde chaque vote et ne garde que ceux où la ville correspond à villeChoisie. (.filter()는 각 투표를 확인해 도시가 일치하는 것만 남김)
-                votesFiltres = votes.filter(function(vote) {
-                    return vote.ville === villeChoisie; // Renvoie Vrai (garder) ou Faux (jeter). (참이면 남기고 거짓이면 버림)
-                });
+            // "new Set()" est une boîte magique qui refuse les doublons (ex: si "Paris" est 4 fois, il ne le garde qu'1 fois). ("new Set()"은 중복을 허용하지 않는 마법의 상자)
+            let villesUniques = new Set(); 
+            for (let vote of votes) { // On regarde chaque vote. (각 투표를 확인)
+                villesUniques.add(vote.ville); // On ajoute sa ville dans le Set. (도시 이름을 Set에 추가)
             }
-        let resultats = {};
-        const totalVotes = votesFiltres.length;
 
-        for (let vote of votesFiltres) {
-            let nome = vote.candidat;
-            if (resultats[nom]) {
-                resultats[nom] = resultats[nom] + 1;
-            } else {
-                resultats[nom] = 1;
+            // Pour chaque ville unique trouvée, on crée une nouvelle ligne <option> dans le menu. (찾은 각 고유 도시마다 메뉴에 새 <option> 줄 추가)
+            for (let ville of villesUniques) {
+                let option = document.createElement("option"); // On crée une balise <option> vide. (빈 <option> 태그 생성)
+                option.value = ville; // Sa valeur cachée est le nom de la ville. (숨겨진 값은 도시 이름)
+                option.textContent = ville; // Le texte affiché est le nom de la ville. (화면에 보이는 글자도 도시 이름)
+                menuVille.appendChild(option); // On colle cette option dans le menu. (이 옵션을 메뉴에 붙임)
             }
         }
+
+        // 3. NOUVELLE FONCTION : Lire le fichier CSV choisi par l'utilisateur. (3. 신규 함수: 사용자가 선택한 CSV 파일 읽기)
+        const inputCSV = document.getElementById("inputCSV"); // On attrape le bouton d'importation. (파일 업로드 버튼 잡기)
+        
+        inputCSV.addEventListener("change", function(event) { // Dès que l'utilisateur choisit un fichier... (사용자가 파일을 선택하자마자...)
+            const fichier = event.target.files[0]; // On récupère le tout premier fichier choisi. (선택된 첫 번째 파일 가져오기)
+            if (!fichier) return; // S'il a cliqué sur "Annuler" (pas de fichier), on arrête la fonction ici. (취소를 눌렀으면 여기서 함수 중단)
+
+            const lecteur = new FileReader(); // On crée un outil "FileReader" capable de lire le texte d'un fichier. (파일 텍스트를 읽을 수 있는 FileReader 도구 생성)
+
+            // On dit à "lecteur" ce qu'il devra faire QUAND il aura fini de lire le fichier (.onload). (파일을 다 읽었을 때(.onload) 무엇을 할지 미리 알려줌)
+            lecteur.onload = function(e) {
+                const contenuTexte = e.target.result; // Tout le texte brut du fichier CSV. (CSV 파일의 전체 원본 텍스트)
+                
+                // .split(/\r?\n/) découpe le gros texte en une liste de lignes (à chaque touche "Entrée"). (엔터키를 기준으로 긴 텍스트를 줄 단위 목록으로 자름)
+                const lignes = contenuTexte.split(/\r?\n/); 
+                
+                let nouveauxVotes = []; // Boîte vide pour stocker les nouveaux votes propres. (깨끗한 새 투표를 담을 빈 상자)
+
+                // On commence la boucle à i = 1 (et NON 0) pour sauter la ligne 0 qui contient les titres "candidat,ville". (0번 줄인 제목 "candidat,ville"를 건너뛰기 위해 i = 1부터 시작)
+                for (let i = 1; i < lignes.length; i++) {
+                    let ligne = lignes[i].trim(); // .trim() enlève les espaces inutiles au début et à la fin de la ligne. (.trim()은 줄 앞뒤의 쓸데없는 공백 제거)
+                    
+                    if (ligne === "") continue; // Si la ligne est vide (ex: tout en bas du fichier), on la saute. (빈 줄이면 건너뜀)
+
+                    // On découpe la ligne à chaque virgule ",". (쉼표 ","를 기준으로 줄을 자름)
+                    let colonnes = ligne.split(","); // colonnes[0] sera le candidat, colonnes[1] sera la ville. (0번은 후보자, 1번은 도시)
+                    
+                    if (colonnes.length >= 2) { // On vérifie qu'il y a bien au moins 2 informations sur la ligne. (줄에 최소 2개의 정보가 있는지 확인)
+                        nouveauxVotes.push({ // On ajoute ce vote propre dans notre liste "nouveauxVotes". (이 투표를 새 목록에 추가)
+                            candidat: colonnes[0].trim(), // Nom du candidat sans espaces parasites. (공백 제거한 후보자 이름)
+                            ville: colonnes[1].trim() // Nom de la ville sans espaces parasites. (공백 제거한 도시 이름)
+                        });
+                    }
+                }
+
+                // On remplace nos anciennes données par les nouvelles données du CSV ! (기존 데이터를 새 CSV 데이터로 교체!)
+                votes = nouveauxVotes;
+                mettreAJourMenuVilles(); // On met à jour le menu déroulant avec les nouvelles villes. (새 도시들로 드롭다운 메뉴 업데이트)
+                mettreAJourDashboard("Toutes"); // On redessine le graphique pour toutes les villes ! (모든 도시 기준으로 그래프 다시 그리기!)
+            };
+
+            lecteur.readAsText(fichier); // On donne l'ordre final : "Vas-y, lis ce fichier comme du texte !". (최종 명령: 이 파일을 텍스트로 읽어라!)
+        });
+
+        // 4. Fonction principale d'analyse et d'affichage (identique à avant). (4. 메인 분석 및 표시 함수 - 이전과 동일)
+        function mettreAJourDashboard(villeChoisie) {
+            let votesFiltres = (villeChoisie === "Toutes") ? votes : votes.filter(vote => vote.ville === villeChoisie); // Filtre si une ville précise est choisie. (특정 도시 선택 시 필터링)
+
+            let resultats = {};
+            const totalVotes = votesFiltres.length;
+
+            for (let vote of votesFiltres) {
+                let nom = vote.candidat;
+                resultats[nom] = resultats[nom] ? resultats[nom] + 1 : 1; // Ajoute 1 si existe déjà, sinon met 1. (이미 있으면 +1, 없으면 1)
             }
-        </script>
-    </body>
+
+            let nomsPartis = Object.keys(resultats);
+            let nombresVotes = Object.values(resultats);
+
+            let gagnant = "";
+            let maxVotes = 0;
+            for (let parti in resultats) {
+                if (resultats[parti] > maxVotes) {
+                    maxVotes = resultats[parti];
+                    gagnant = parti;
+                }
+            }
+
+            document.getElementById("zoneResume").innerHTML = 
+                "Total des votes analysés : <b>" + totalVotes + "</b><br>" +
+                "En tête : <b>" + (gagnant || "Aucun") + "</b> (" + maxVotes + " votes)";
+
+            const ctx = document.getElementById('monGraphique').getContext('2d');
+            if (graphiqueActuel !== null) graphiqueActuel.destroy();
+
+            graphiqueActuel = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: nomsPartis,
+                    datasets: [{
+                        label: 'Nombre de votes',
+                        data: nombresVotes,
+                        backgroundColor: ['#3498db', '#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6'], // 5 couleurs au cas où il y a plus de partis dans le CSV. (CSV에 정당이 더 많을 경우를 대비해 5가지 색상)
+                        borderWidth: 1
+                    }]
+                },
+                options: { scales: { y: { beginAtZero: true } } }
+            });
+        }
+
+        // 5. Écouteur sur le menu déroulant des villes. (5. 도시 드롭다운 메뉴 감시자)
+        document.getElementById("filtreVille").addEventListener("change", function() {
+            mettreAJourDashboard(this.value); // Relance l'affichage avec la ville choisie. (선택한 도시로 화면 다시 그리기)
+        });
+
+        // 6. Démarrage initial de la page. (6. 페이지 초기 실행)
+        mettreAJourMenuVilles(); // Remplit le menu avec les villes de départ. (초기 도시들로 메뉴 채우기)
+        mettreAJourDashboard("Toutes"); // Affiche le graphique de départ. (초기 그래프 표시)
+
+    </script>
+</body>
 </html>
